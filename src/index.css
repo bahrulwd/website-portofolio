@@ -1,0 +1,182 @@
+@import "tailwindcss";
+
+@layer base{
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+}
+
+@layer utilities {
+  @keyframes gradientRotate {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+  
+  @keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+  }
+
+  @keyframes slideIndicator {
+    0% { 
+      transform: translateX(-20px) scaleX(0.8); 
+      opacity: 0;
+    }
+    50% { 
+      transform: translateX(0px) scaleX(1.05); 
+      opacity: 0.8;
+    }
+    100% { 
+      transform: translateX(0px) scaleX(1); 
+      opacity: 1;
+    }
+  }
+
+  @keyframes activeGlow {
+    0%, 100% { 
+      box-shadow: 0 0 20px rgba(130, 93, 209, 0.3);
+    }
+    50% { 
+      box-shadow: 0 0 30px rgba(130, 93, 209, 0.5), 0 0 40px rgba(240, 232, 247, 0.2);
+    }
+  }
+
+  @keyframes navGlow {
+    0%, 100% { 
+      box-shadow: 0 0 20px rgba(130, 93, 209, 0.1);
+    }
+    50% { 
+      box-shadow: 0 0 30px rgba(130, 93, 209, 0.2), 0 0 40px rgba(240, 232, 247, 0.1);
+    }
+  }
+  
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  .animate-shimmer {
+    animation: shimmer 2s infinite;
+  }
+
+  .animate-slide-indicator {
+    animation: slideIndicator 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .animate-nav-glow {
+    animation: navGlow 3s ease-in-out infinite;
+  }
+
+  .animate-active-glow {
+    animation: activeGlow 2s ease-in-out infinite;
+  }
+
+  /* Smooth navbar transitions */
+  .navbar-indicator {
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    will-change: transform, left, width;
+  }
+
+  /* Prevent layout shift */
+  .navbar-container {
+    contain: layout;
+  }
+
+  /* Direct scrolling - no bounce effect */
+  html {
+    scroll-behavior: auto;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: rgba(15, 7, 22, 0.5);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(to bottom, #825DD1, #F0E8F7);
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(to bottom, #9370DB, #E6E6FA);
+  }
+
+  /* Modern scroll-triggered animations - trendy 2025 */
+  @keyframes slideUpFade {
+    0% {
+      opacity: 0;
+      transform: translateY(40px) scale(0.98);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes staggerUp {
+    0% {
+      opacity: 0;
+      transform: translateY(30px) translateX(10px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0) translateX(0);
+    }
+  }
+
+  @keyframes serviceCardHover {
+    0% {
+      transform: scale(1) translateY(0);
+    }
+    100% {
+      transform: scale(1.005) translateY(-2px);
+    }
+  }
+
+  @keyframes pulseGlow {
+    0%, 100% {
+      box-shadow: 0 4px 20px rgba(130, 93, 209, 0.1);
+    }
+    50% {
+      box-shadow: 0 8px 30px rgba(130, 93, 209, 0.2), 0 0 40px rgba(240, 232, 247, 0.1);
+    }
+  }
+
+  /* Utility classes for animations */
+  .animate-slide-up-fade {
+    animation: slideUpFade 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  }
+
+  .animate-stagger-up {
+    animation: staggerUp 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  }
+
+  .animate-service-card-hover {
+    animation: serviceCardHover 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  }
+
+  .animate-pulse-glow {
+    animation: pulseGlow 3s ease-in-out infinite;
+  }
+
+  /* Glass morphism utilities */
+  .glass-effect {
+    backdrop-filter: blur(10px);
+    background: rgba(44, 18, 89, 0.1);
+    border: 1px solid rgba(130, 93, 209, 0.2);
+  }
+
+  .glass-effect:hover {
+    backdrop-filter: blur(15px);
+    background: rgba(44, 18, 89, 0.15);
+  }
+}
